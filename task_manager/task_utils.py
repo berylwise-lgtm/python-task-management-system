@@ -5,16 +5,13 @@ tasks = []
 
 # 1. Add a task
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        print("Invalid task title.")
-        return
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
 
-    if not validate_task_description(description):
-        print("Invalid task description.")
-        return
-
-    if not validate_due_date(due_date):
-        print("Invalid due date. Use YYYY-MM-DD.")
+    except ValueError as error:
+        print(error)
         return
 
     task = {
@@ -26,7 +23,6 @@ def add_task(title, description, due_date):
 
     tasks.append(task)
     print("Task added successfully!")
-
 
 # 2. Mark a task as complete
 def mark_task_as_complete(index, tasks=tasks):
